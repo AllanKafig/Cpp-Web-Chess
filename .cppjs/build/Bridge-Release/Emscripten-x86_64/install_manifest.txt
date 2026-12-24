@@ -1,3 +1,0 @@
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/prebuilt/Emscripten-x86_64/lib/libweb.a
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/prebuilt/Emscripten-x86_64/lib/libweb.a
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/prebuilt/Emscripten-x86_64/include/wasm_api.h

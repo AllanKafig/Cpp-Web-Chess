@@ -1,7 +1,0 @@
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/web.dir
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/edit_cache.dir
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/rebuild_cache.dir
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/list_install_components.dir
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/install.dir
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/install/local.dir
-/tmp/cppjs/live/.cppjs/build/Bridge-Release/Emscripten-x86_64/CMakeFiles/install/strip.dir
