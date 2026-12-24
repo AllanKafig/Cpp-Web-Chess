@@ -1,4 +1,3 @@
-#include "color.h"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -20,6 +19,11 @@ enum Piece {
     KING,
     EMPTY
 };
+
+#ifndef CHESS_COLOR_DEFINED
+#define CHESS_COLOR_DEFINED
+enum Color { White, Black, None };
+#endif
 
 struct ChessPiece {
     Piece piece;

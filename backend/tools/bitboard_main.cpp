@@ -30,15 +30,31 @@ int main(int argc, char* argv[]) try {
     print("Queen attacks", bits.queenAttacks(White), bits.queenAttacks(Black));
     print("King attacks", bits.kingAttacks(White), bits.kingAttacks(Black));
     print("Pawn attacks", bits.pawnAttacks(White), bits.pawnAttacks(Black));
-    std::cout << "\nPseudo-legal destinations\n";
+    std::cout << "\nKing safety\n";
+    print("Checkers", bits.checkers(White), bits.checkers(Black));
+    print("Pinned pieces", bits.pinnedPieces(White), bits.pinnedPieces(Black));
+    std::cout << "\nLegal destinations\n";
     print("Knight moves", bits.knightMoves(White), bits.knightMoves(Black));
     print("Bishop moves", bits.bishopMoves(White), bits.bishopMoves(Black));
     print("Rook moves", bits.rookMoves(White), bits.rookMoves(Black));
     print("Queen moves", bits.queenMoves(White), bits.queenMoves(Black));
     print("King moves", bits.kingMoves(White), bits.kingMoves(Black));
+    print("Castling", bits.castlingMoves(White), bits.castlingMoves(Black));
     print("Pawn pushes", bits.pawnPushes(White), bits.pawnPushes(Black));
     print("Pawn captures", bits.pawnCaptures(White), bits.pawnCaptures(Black));
+    print("En passant", bits.enPassantMoves(White), bits.enPassantMoves(Black));
     print("Pawn moves", bits.pawnMoves(White), bits.pawnMoves(Black));
+
+    for (Color side : {White, Black}) {
+        auto promotions = bits.promotionMoves(side);
+        if (promotions.empty()) continue;
+        std::cout << (side == White ? "White" : "Black") << " promotions";
+        for (const auto& move : promotions) {
+            std::cout << ' ' << char('a' + move.from % 8) << char('1' + move.from / 8)
+                      << char('a' + move.to % 8) << char('1' + move.to / 8) << '=' << move.piece;
+        }
+        std::cout << '\n';
+    }
 } catch (const std::invalid_argument& error) {
     std::cerr << error.what() << '\n';
     return 1;

@@ -129,20 +129,26 @@ inline uint64_t queenAttacks(int square, uint64_t occupied) {
     return rookAttacks(square, occupied) | bishopAttacks(square, occupied);
 }
 
+// The caller must pass a nonempty mask.
+inline int firstSquare(uint64_t mask) {
+#if defined(__GNUC__) || defined(__clang__)
+    return __builtin_ctzll(mask);
+#elif defined(_MSC_VER) && (defined(_M_X64) || defined(_M_ARM64))
+    unsigned long square;
+    _BitScanForward64(&square, mask);
+    return static_cast<int>(square);
+#else
+    int square = 0;
+    while (!(mask & (1ULL << square))) square++;
+    return square;
+#endif
+}
+
 template<typename Attack>
 inline uint64_t fromMask(uint64_t sources, uint64_t occupied, Attack attack) {
     uint64_t targets = 0;
     while (sources) {
-#if defined(__GNUC__) || defined(__clang__)
-        int square = __builtin_ctzll(sources);
-#elif defined(_MSC_VER) && (defined(_M_X64) || defined(_M_ARM64))
-        unsigned long square;
-        _BitScanForward64(&square, sources);
-#else
-        int square = 0;
-        while (!(sources & (1ULL << square))) square++;
-#endif
-        targets |= attack(square, occupied);
+        targets |= attack(firstSquare(sources), occupied);
         sources &= sources - 1;
     }
     return targets;
